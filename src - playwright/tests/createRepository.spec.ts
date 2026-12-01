@@ -11,6 +11,8 @@ let dashboardPage: DashboardPage;
 let userRepositoryPage: UserRepositoryPage;
 let createRepositoryPage: CreateRepositoryPage;
 
+test.use({ storageState: 'src - playwright/data/states/user1-state.json' });
+
 test.describe("Sign In form", () => {
   test.beforeEach(async ({ page }) => {
     signInPage = new SignInPage(page);
@@ -18,9 +20,9 @@ test.describe("Sign In form", () => {
     createRepositoryPage = new CreateRepositoryPage(page);
     userRepositoryPage = new UserRepositoryPage(page);
 
-    await signInPage.visit();
-    await signInPage.signIn(userData.email, userData.password);
-    await expect(dashboardPage.dashboardBackground).toBeVisible();
+    await dashboardPage.visit();
+    // await signInPage.signIn(userData.email, userData.password);
+    // await expect(dashboardPage.dashboardBackground).toBeVisible();
     await dashboardPage.createNewRepository();
 
     id = Date.now();
