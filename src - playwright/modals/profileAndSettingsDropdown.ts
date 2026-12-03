@@ -12,6 +12,7 @@ export class ProfileSettingsDropdown extends BasePage {
   async profileAndSettingsClick() {
     await this.profileAndSettings.click();
   }
+
   async signOutBtnClick() {
     await this.signOutBtn.click();
   }

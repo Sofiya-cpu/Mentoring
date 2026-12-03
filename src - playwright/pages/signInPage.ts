@@ -1,6 +1,6 @@
 import { expect, Locator } from "@playwright/test";
-import URLS from "../data/urls.json";
 import { BasePage } from "../BasePage";
+import { urls } from "../data/urls";
 
 export class SignInPage extends BasePage {
   private readonly pageHeader: Locator = this.page.locator("h4", {
@@ -24,7 +24,7 @@ export class SignInPage extends BasePage {
     .locator("div", { hasText: "Username or password is incorrect." });
 
   async visit() {
-    await this.page.goto(URLS.signInPage);
+    await this.page.goto(urls.signInPage);
     await expect(this.pageHeader).toBeVisible();
   }
 

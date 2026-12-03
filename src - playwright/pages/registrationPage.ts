@@ -1,6 +1,6 @@
 import { expect, Locator } from "@playwright/test";
-import URLS from "../data/urls.json";
 import { BasePage } from "../BasePage";
+import { urls } from "../data/urls";
 
 export class RegistrationPage extends BasePage {
   public readonly pageHeader: Locator = this.page.getByRole("heading", {
@@ -23,31 +23,28 @@ export class RegistrationPage extends BasePage {
   });
 
   async visit() {
-    await this.page.goto(URLS.registrationPage);
+    await this.page.goto(urls.registrationPage);
     await expect(this.pageHeader).toBeVisible();
   }
 
-  async signInNowBtnClick() {
+  async clickSignInNowBtn() {
     await this.signInNowBtn.click();
   }
 
-  async fillUsername(username: string) {
+  async register(
+    username: string,
+    email: string,
+    password: string,
+    confirmPassword: string,
+  ) {
     await this.username.fill(username);
-  }
-
-  async fillEmailAddress(email: string) {
     await this.emailAddress.fill(email);
-  }
-
-  async fillPassword(password: string) {
     await this.password.fill(password);
+    await this.passwordConfirm.fill(confirmPassword);
+    await this.clickRegister();
   }
 
-  async fillPasswordConfirmation(passwordConfirm: string) {
-    await this.passwordConfirm.fill(passwordConfirm);
-  }
-
-  async clickRegister(): Promise<void> {
+  async clickRegister() {
     await this.registerAccountBtn.click();
   }
 }
