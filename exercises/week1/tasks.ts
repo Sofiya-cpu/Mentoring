@@ -33,7 +33,7 @@ const groupThree = [1, 3, 10, 0];
 function getTwoOldies(group: number[]) {
   let firstOldest = 0;
   let secondOldest = 0;
-  for (let age of group) {
+  for (const age of group) {
     if (age > firstOldest) {
       secondOldest = firstOldest;
       firstOldest = age;
