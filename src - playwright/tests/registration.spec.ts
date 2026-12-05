@@ -1,4 +1,5 @@
-import { test, expect } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from '../fixtures/fixtures'
 import { RegistrationPage } from "../pages/registrationPage";
 import { SignInPage } from "../pages/signInPage";
 import { registrationErrors, successMessages } from "../constants/messages";
@@ -7,19 +8,17 @@ import { ProfileSettingsDropdown } from "../modals/profileAndSettingsDropdown";
 test.describe("Registration", () => {
   let id: number;
   let signInPage: SignInPage;
-  let registrationPage: RegistrationPage;
   let profileSettingsDropdown: ProfileSettingsDropdown;
 
   test.beforeEach(async ({ page }) => {
     signInPage = new SignInPage(page);
-    registrationPage = new RegistrationPage(page);
     profileSettingsDropdown = new ProfileSettingsDropdown(page);
 
-    await registrationPage.visit();
+    // await registrationPage.visit();
     id = Date.now();
   });
 
-  test("P - user can register with valid data", async ({ page }) => {
+  test("P - user can register with valid data", async ({ registrationPage, page }) => {
     await registrationPage.register(
       `user${id}`,
       `hrytsyna.sph+${id}@gmail.com`,
@@ -33,7 +32,7 @@ test.describe("Registration", () => {
     await expect(profileSettingsDropdown.profileAndSettings).toBeVisible();
   });
 
-  test("N - password and confirm password do not match", async ({ page }) => {
+  test("N - password and confirm password do not match", async ({ registrationPage, page }) => {
     await registrationPage.register(
       `user${id}`,
       `hrytsyna.sph+${id}@gmail.com`,
@@ -46,7 +45,7 @@ test.describe("Registration", () => {
     ).toBeVisible();
   });
 
-  test("N - password is less than 8 chars", async ({ page }) => {
+  test("N - password is less than 8 chars", async ({ registrationPage, page }) => {
     await registrationPage.register(
       `user${id}`,
       `hrytsyna.sph+${id}@gmail.com`,
@@ -59,7 +58,7 @@ test.describe("Registration", () => {
     ).toBeVisible();
   });
 
-  test("N - existing username", async ({ page }) => {
+  test("N - existing username", async ({ registrationPage, page }) => {
     const username = `test_user_${id}`;
     const email = `hrytsyna.sph+${id}@gmail.com`;
 
@@ -80,7 +79,7 @@ test.describe("Registration", () => {
     ).toBeVisible();
   });
 
-  test("N - incorrect username", async ({ page }) => {
+  test("N - incorrect username", async ({ registrationPage, page }) => {
     await registrationPage.register(
       `user@${id}`,
       `hrytsyna.sph+${id}@gmail.com`,
@@ -93,7 +92,7 @@ test.describe("Registration", () => {
     ).toBeVisible();
   });
 
-  test("N - email w/o @", async ({ page }) => {
+  test("N - email w/o @", async ({ registrationPage, page }) => {
     await registrationPage.register(
       `user${id}`,
       `hrytsyna.sph+${id}gmail.com`,
@@ -106,21 +105,24 @@ test.describe("Registration", () => {
       "validationMessage",
       "",
     );
+    // await expect(page).toHaveScreenshot('emailWithoutAt.png', { mask: [page.locator('#user_name'), page.locator('#email')], timeout: 15_000 });
+
   });
 
-  test("N - empty fields", async ({ page }) => {
+  test("N - empty fields", async ({ registrationPage, page }) => {
     await registrationPage.clickRegister();
     await expect(page).toHaveURL(/\/user\/sign_up/);
+    await expect(page).toHaveScreenshot('emptyFields.png')
   });
 
-  test("P - open signin page from the registration page", async () => {
+  test("P - open signin page from the registration page", async ({ registrationPage}) => {
     await registrationPage.clickSignInNowBtn();
 
     await expect(signInPage.signInButton).toBeVisible();
     await expect(signInPage.registerNowLink).toBeVisible();
   });
 
-  test("P - user can re-login", async ({ page }) => {
+  test("P - user can re-login", async ({ registrationPage, page }) => {
     const email = `hrytsyna.sph+${id}@gmail.com`;
     const password = "12345678";
 
