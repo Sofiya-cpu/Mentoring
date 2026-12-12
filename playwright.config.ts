@@ -43,6 +43,12 @@ export default defineConfig({
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
       dependencies: ["setup"],
+      testMatch: '**/tests/**.spec.ts'
+    },
+    {
+      name: "api",
+      dependencies: ["setup"],
+      testMatch: '**/tests/api/**.spec.ts'
     },
     // {
     //   name: 'firefox'
