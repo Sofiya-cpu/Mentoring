@@ -1,6 +1,8 @@
+import process from "process";
+
 export const urls = {
-  homePage: "http://localhost:3000",
+  homePage: process.env.HOME_PAGE_URL,
   signInPage: "http://localhost:3000/user/login",
   dashboardPage: "http://localhost:3000/",
-  registrationPage: "http://localhost:3000/user/sign_up",
+  registrationPage: process.env.REGISTRATION_PAGE_URL,
 };
