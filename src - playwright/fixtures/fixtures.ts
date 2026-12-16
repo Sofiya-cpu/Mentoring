@@ -1,7 +1,7 @@
-import { test as base } from "@playwright/test";
-import { App } from "../app/App";
-import { Api } from "../api/Api";
-import { RegistrationPage } from "../pages/registrationPage";
+import { test as base } from '@playwright/test';
+import { App } from '../app/App';
+import { Api } from '../api/Api';
+import { RegistrationPage } from '../pages/registrationPage';
 
 type MyFixtures = {
   app: App;
@@ -22,4 +22,4 @@ export const test = base.extend<MyFixtures>({
     await use(app.registrationPage);
   },
 });
-export { expect } from "@playwright/test";
+export { expect } from '@playwright/test';

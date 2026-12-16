@@ -1,14 +1,13 @@
-import { Page } from "@playwright/test";
-import { ApplicationsSettingsPage } from "../pages/applicationsSettingsPage";
-import { CreateRepositoryPage } from "../pages/createRepositoryPage";
-import { DashboardPage } from "../pages/dashboardPage";
-import { RegistrationPage } from "../pages/registrationPage";
-import { SignInPage } from "../pages/signInPage";
-import { UserRepositoryPage } from "../pages/userRepositoryPage";
-import { ProfileSettingsDropdown } from "../modals/profileAndSettingsDropdown";
-import { RepositoryPage } from "../pages/repositoryPage";
+import { Page } from '@playwright/test';
+import { ApplicationsSettingsPage } from '../pages/applicationsSettingsPage';
+import { CreateRepositoryPage } from '../pages/createRepositoryPage';
+import { DashboardPage } from '../pages/dashboardPage';
+import { RegistrationPage } from '../pages/registrationPage';
+import { SignInPage } from '../pages/signInPage';
+import { UserRepositoryPage } from '../pages/userRepositoryPage';
+import { ProfileSettingsDropdown } from '../modals/profileAndSettingsDropdown';
+import { RepositoryPage } from '../pages/repositoryPage';
 
-/** Single entry point to all page objects: app.signInPage.signIn(...) */
 export class App {
   public readonly page: Page;
 
@@ -19,7 +18,7 @@ export class App {
   public readonly signInPage: SignInPage;
   public readonly userRepositoryPage: UserRepositoryPage;
   public readonly profileSettingsDropdown: ProfileSettingsDropdown;
-  public readonly repositoryPage: RepositoryPage
+  public readonly repositoryPage: RepositoryPage;
 
   constructor(page: Page) {
     this.page = page;

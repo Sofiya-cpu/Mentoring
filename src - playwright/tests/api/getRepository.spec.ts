@@ -1,8 +1,8 @@
-import { test, expect } from "../../fixtures/fixtures";
-import { getUserToken } from "../../data/userToken";
+import { test, expect } from '../../fixtures/fixtures';
+import { getUserToken } from '../../data/userToken';
 
-test.describe("Repository API", () => {
-  test("Get a repo", async ({ api }) => {
+test.describe('Repository API', () => {
+  test('Get a repo', async ({ api }) => {
     const repoName = `New-repo-${Date.now()}`;
 
     const createRepoResponse = await api.repoController.createRepo(repoName);
@@ -16,13 +16,13 @@ test.describe("Repository API", () => {
     expect((await getRepoResponse.json()).name).toBe(repoName);
   });
 
-  test("Reject an empty repo name", async ({ api }) => {
-    const response = await api.repoController.createRepo("");
+  test('Reject an empty repo name', async ({ api }) => {
+    const response = await api.repoController.createRepo('');
 
     expect(response.status()).toBe(422);
   });
 
-  test("Reject a duplicate repo name", async ({ api }) => {
+  test('Reject a duplicate repo name', async ({ api }) => {
     const repoName = `New-repo-${Date.now()}`;
     const firstResponse = await api.repoController.createRepo(repoName);
     expect(firstResponse.status()).toBe(201);
@@ -31,7 +31,7 @@ test.describe("Repository API", () => {
     expect(secondResponse.status()).toBe(409);
   });
 
-  test("Get a repo that does not exist", async ({ api }) => {
+  test('Get a repo that does not exist', async ({ api }) => {
     const response = await api.repoController.getRepo(
       getUserToken().username,
       `missing-repo-${Date.now()}`,

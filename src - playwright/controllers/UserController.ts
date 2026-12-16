@@ -1,4 +1,4 @@
-import { BaseController } from "./BaseController";
+import { BaseController } from './BaseController';
 
 export class UserController extends BaseController {
     async deleteUser(userName: string) {

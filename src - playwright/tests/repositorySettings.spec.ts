@@ -1,9 +1,9 @@
-import { getUserToken } from "../data/userToken";
-import { test, expect } from "../fixtures/fixtures";
+import { getUserToken } from '../data/userToken';
+import { test, expect } from '../fixtures/fixtures';
 
-test.use({ storageState: "src - playwright/data/states/user1-state.json" });
+test.use({ storageState: 'src - playwright/data/states/user1-state.json' });
 
-test.describe("Settings -> Repository Settings", () => {
+test.describe('Settings -> Repository Settings', () => {
     test('Remove repo', async ({ api, app }) => {
         const repoName = `New-repo-${Date.now()}`;
         await api.repoController.createRepo(repoName);

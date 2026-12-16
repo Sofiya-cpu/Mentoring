@@ -1,9 +1,9 @@
-import { test, expect } from "../../fixtures/fixtures";
-import { successMessages } from "../../constants/messages";
-import { saveUserToken } from "../../data/userToken";
+import { test, expect } from '../../fixtures/fixtures';
+import { successMessages } from '../../constants/messages';
+import { saveUserToken } from '../../data/userToken';
 
-test.describe("Storage States", () => {
-  test("Register user1 and save storage state", async ({ app, page }) => {
+test.describe('Storage States', () => {
+  test('Register user1 and save storage state', async ({ app, page }) => {
     const id = Date.now();
     const username = `user${id}`;
 
@@ -11,8 +11,8 @@ test.describe("Storage States", () => {
     await app.registrationPage.register(
       username,
       `hrytsyna.sph+${id}@gmail.com`,
-      "12345678",
-      "12345678",
+      '12345678',
+      '12345678',
     );
 
     await expect(
@@ -21,17 +21,17 @@ test.describe("Storage States", () => {
     await expect(app.profileSettingsDropdown.profileAndSettings).toBeVisible();
 
     await page.context().storageState({
-      path: "src - playwright/data/states/user1-state.json",
+      path: 'src - playwright/data/states/user1-state.json',
     });
 
     await app.applicationsSettingsPage.visit();
     const token = await app.applicationsSettingsPage.generateToken(
       `token${id}`,
       {
-        repository: "write",
-        user: "write",
-        organization: "write",
-        issue: "write",
+        repository: 'write',
+        user: 'write',
+        organization: 'write',
+        issue: 'write',
       },
     );
 
