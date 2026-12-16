@@ -1,9 +1,12 @@
 import { BaseController } from "./BaseController";
 
 export class RepoController extends BaseController {
-  async createRepo(name: string) {
+  async createRepo(
+    name: string,
+    fields: { private?: boolean; description?: string } = {},
+  ) {
     return await this.request.post("/api/v1/user/repos", {
-      data: { name },
+      data: { name, ...fields },
       headers: this.authHeaders(),
     });
   }
