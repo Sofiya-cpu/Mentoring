@@ -1,6 +1,8 @@
 import { test, expect } from "../../fixtures/fixtures";
 import { ProfileSettingsDropdown } from "../../modals/profileAndSettingsDropdown";
 import { successMessages } from "../../constants/messages";
+import { ApplicationsSettingsPage } from "../../pages/applicationsSettingsPage";
+import { saveUserToken } from "../../data/userToken";
 
 test.describe("Storage States", () => {
   test("Register user1 and save storage state", async ({
@@ -8,10 +10,11 @@ test.describe("Storage States", () => {
     registrationPage,
   }) => {
     const id = Date.now();
+    const username = `user${id}`;
     const profileSettingsDropdown = new ProfileSettingsDropdown(page);
 
     await registrationPage.register(
-      `user${id}`,
+      username,
       `hrytsyna.sph+${id}@gmail.com`,
       "12345678",
       "12345678",
@@ -26,5 +29,16 @@ test.describe("Storage States", () => {
     await page.context().storageState({
       path: "src - playwright/data/states/user1-state.json",
     });
+
+    const applicationsSettingsPage = new ApplicationsSettingsPage(page);
+    await applicationsSettingsPage.visit();
+    const token = await applicationsSettingsPage.generateToken(`token${id}`, {
+      repository: "write",
+      user: "write",
+      organization: "write",
+      issue: "write",
+    });
+
+    saveUserToken({ username, token });
   });
 });
