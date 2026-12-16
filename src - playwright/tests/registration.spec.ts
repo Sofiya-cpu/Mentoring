@@ -1,26 +1,16 @@
-import { expect } from "@playwright/test";
-import { test } from "../fixtures/fixtures";
-import { SignInPage } from "../pages/signInPage";
+import { test, expect } from "../fixtures/fixtures";
 import { registrationErrors, successMessages } from "../constants/messages";
-import { ProfileSettingsDropdown } from "../modals/profileAndSettingsDropdown";
+
 test.describe("Registration", () => {
   let id: number;
-  let signInPage: SignInPage;
-  let profileSettingsDropdown: ProfileSettingsDropdown;
 
-  test.beforeEach(async ({ page }) => {
-    signInPage = new SignInPage(page);
-    profileSettingsDropdown = new ProfileSettingsDropdown(page);
-
-    // await registrationPage.visit();
+  test.beforeEach(async ({ app }) => {
+    await app.registrationPage.visit();
     id = Date.now();
   });
 
-  test("P - user can register with valid data", async ({
-    registrationPage,
-    page,
-  }) => {
-    await registrationPage.register(
+  test("P - user can register with valid data", async ({ app, page }) => {
+    await app.registrationPage.register(
       `user${id}`,
       `hrytsyna.sph+${id}@gmail.com`,
       "12345678",
@@ -29,14 +19,14 @@ test.describe("Registration", () => {
     await expect(
       page.getByText(successMessages.successfulRegistration),
     ).toBeVisible();
-    await expect(profileSettingsDropdown.profileAndSettings).toBeVisible();
+    await expect(app.profileSettingsDropdown.profileAndSettings).toBeVisible();
   });
 
   test("N - password and confirm password do not match", async ({
-    registrationPage,
+    app,
     page,
   }) => {
-    await registrationPage.register(
+    await app.registrationPage.register(
       `user${id}`,
       `hrytsyna.sph+${id}@gmail.com`,
       "12345678",
@@ -47,11 +37,8 @@ test.describe("Registration", () => {
     ).toBeVisible();
   });
 
-  test("N - password is less than 8 chars", async ({
-    registrationPage,
-    page,
-  }) => {
-    await registrationPage.register(
+  test("N - password is less than 8 chars", async ({ app, page }) => {
+    await app.registrationPage.register(
       `user${id}`,
       `hrytsyna.sph+${id}@gmail.com`,
       "1234567",
@@ -62,25 +49,35 @@ test.describe("Registration", () => {
     ).toBeVisible();
   });
 
-  test("N - existing username", async ({ registrationPage, page }) => {
+  test("N - existing username", async ({ app, page }) => {
     const username = `test_user_${id}`;
     const email = `hrytsyna.sph+${id}@gmail.com`;
 
-    await registrationPage.register(username, email, "12345678", "12345678");
+    await app.registrationPage.register(
+      username,
+      email,
+      "12345678",
+      "12345678",
+    );
     await expect(
       page.getByText(successMessages.successfulRegistration),
     ).toBeVisible();
-    await profileSettingsDropdown.profileAndSettingsClick();
-    await profileSettingsDropdown.signOutBtnClick();
-    await registrationPage.visit();
-    await registrationPage.register(username, email, "12345678", "12345678");
+    await app.profileSettingsDropdown.profileAndSettingsClick();
+    await app.profileSettingsDropdown.signOutBtnClick();
+    await app.registrationPage.visit();
+    await app.registrationPage.register(
+      username,
+      email,
+      "12345678",
+      "12345678",
+    );
     await expect(
       page.getByText(registrationErrors.usernameTaken),
     ).toBeVisible();
   });
 
-  test("N - incorrect username", async ({ registrationPage, page }) => {
-    await registrationPage.register(
+  test("N - incorrect username", async ({ app, page }) => {
+    await app.registrationPage.register(
       `user@${id}`,
       `hrytsyna.sph+${id}@gmail.com`,
       "12345678",
@@ -91,50 +88,48 @@ test.describe("Registration", () => {
     ).toBeVisible();
   });
 
-  test("N - email w/o @", async ({ registrationPage, page }) => {
-    await registrationPage.register(
+  test("N - email w/o @", async ({ app, page }) => {
+    await app.registrationPage.register(
       `user${id}`,
       `hrytsyna.sph+${id}gmail.com`,
       "12345678",
       "12345678",
     );
     await expect(page).toHaveURL(/\/user\/sign_up/);
-    await expect(registrationPage.emailAddress).not.toHaveJSProperty(
+    await expect(app.registrationPage.emailAddress).not.toHaveJSProperty(
       "validationMessage",
       "",
     );
     // await expect(page).toHaveScreenshot('emailWithoutAt.png', { mask: [page.locator('#user_name'), page.locator('#email')], timeout: 15_000 });
   });
 
-  test("N - empty fields", async ({ registrationPage, page }) => {
-    await registrationPage.clickRegister();
+  test("N - empty fields", async ({ app, page }) => {
+    await app.registrationPage.clickRegister();
     await expect(page).toHaveURL(/\/user\/sign_up/);
     await expect(page).toHaveScreenshot("emptyFields.png", {
       maxDiffPixelRatio: 0.01,
     });
   });
 
-  test("P - open signin page from the registration page", async ({
-    registrationPage,
-  }) => {
-    await registrationPage.clickSignInNowBtn();
+  test("P - open signin page from the registration page", async ({ app }) => {
+    await app.registrationPage.clickSignInNowBtn();
 
-    await expect(signInPage.signInButton).toBeVisible();
-    await expect(signInPage.registerNowLink).toBeVisible();
+    await expect(app.signInPage.signInButton).toBeVisible();
+    await expect(app.signInPage.registerNowLink).toBeVisible();
   });
 
-  test("P - user can re-login", async ({ registrationPage, page }) => {
+  test("P - user can re-login", async ({ app, page }) => {
     const email = `hrytsyna.sph+${id}@gmail.com`;
     const password = "12345678";
 
-    await registrationPage.register(`user${id}`, email, password, password);
+    await app.registrationPage.register(`user${id}`, email, password, password);
     await expect(
       page.getByText(successMessages.successfulRegistration),
     ).toBeVisible();
-    await profileSettingsDropdown.profileAndSettingsClick();
-    await profileSettingsDropdown.signOutBtnClick();
-    await signInPage.visit();
-    await signInPage.signIn(email, password);
-    await expect(profileSettingsDropdown.profileAndSettings).toBeVisible();
+    await app.profileSettingsDropdown.profileAndSettingsClick();
+    await app.profileSettingsDropdown.signOutBtnClick();
+    await app.signInPage.visit();
+    await app.signInPage.signIn(email, password);
+    await expect(app.profileSettingsDropdown.profileAndSettings).toBeVisible();
   });
 });
