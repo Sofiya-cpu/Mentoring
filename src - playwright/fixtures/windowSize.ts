@@ -1,4 +1,4 @@
-import { test as base, Page } from "@playwright/test";
+import { test as base, Page } from '@playwright/test';
 
 type ViewportFixtures = {
   mobilePage: Page;
@@ -9,9 +9,9 @@ type ViewportFixtures = {
 export const test = base.extend<ViewportFixtures>({
   mobilePage: async ({ page }, use) => {
     await page.setViewportSize({ width: 375, height: 667 });
-    console.log("Hello from mobile page!");
+    console.log('Hello from mobile page!');
     await use(page);
-    console.log("Bye from mobile page!");
+    console.log('Bye from mobile page!');
   },
   tabletPage: async ({ page }, use) => {
     await page.setViewportSize({ width: 768, height: 1024 });
@@ -22,4 +22,4 @@ export const test = base.extend<ViewportFixtures>({
     await use(page);
   },
 });
-export { expect } from "@playwright/test";
+export { expect } from '@playwright/test';

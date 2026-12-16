@@ -1,6 +1,6 @@
-import { Locator } from "@playwright/test";
-import { BasePage } from "../BasePage";
-import { urls } from "../data/urls";
+import { Locator } from '@playwright/test';
+import { BasePage } from '../BasePage';
+import { urls } from '../data/urls';
 
 export class RepositoryPage extends BasePage {
     private readonly settingsButton = this.page.locator('[data-text="Settings"]');

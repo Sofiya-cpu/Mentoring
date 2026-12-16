@@ -1,27 +1,27 @@
-import { expect, Locator } from "@playwright/test";
-import { BasePage } from "../BasePage";
-import { urls } from "../data/urls";
+import { expect, Locator } from '@playwright/test';
+import { BasePage } from '../BasePage';
+import { urls } from '../data/urls';
 
 export class SignInPage extends BasePage {
-  private readonly pageHeader: Locator = this.page.locator("h4", {
-    hasText: "Sign In",
+  private readonly pageHeader: Locator = this.page.locator('h4', {
+    hasText: 'Sign In',
   });
   private readonly userNameOrEmailField: Locator = this.page.getByRole(
-    "textbox",
-    { name: "Username or Email Address *" },
+    'textbox',
+    { name: 'Username or Email Address *' },
   );
-  private readonly passwordField: Locator = this.page.getByRole("textbox", {
-    name: "Password",
+  private readonly passwordField: Locator = this.page.getByRole('textbox', {
+    name: 'Password',
   });
-  public readonly signInButton: Locator = this.page.getByRole("button", {
-    name: "Sign In",
+  public readonly signInButton: Locator = this.page.getByRole('button', {
+    name: 'Sign In',
   });
-  public readonly registerNowLink = this.page.getByRole("link", {
-    name: "Register now.",
+  public readonly registerNowLink = this.page.getByRole('link', {
+    name: 'Register now.',
   });
   public readonly incorrectCredentialsError: Locator = this.page
-    .locator("div.flash-error")
-    .locator("div", { hasText: "Username or password is incorrect." });
+    .locator('div.flash-error')
+    .locator('div', { hasText: 'Username or password is incorrect.' });
 
   async visit() {
     await this.page.goto(urls.signInPage);
