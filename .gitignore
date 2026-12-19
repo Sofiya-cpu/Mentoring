@@ -67,3 +67,5 @@ node_modules
 /playwright/.auth/
 .env
 states
+# playwright-cli exploration artifacts
+.playwright-cli/
