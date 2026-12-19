@@ -1,13 +1,13 @@
-import { expect, Locator } from "@playwright/test";
-import { BasePage } from "../BasePage";
+import { expect, Locator } from '@playwright/test';
+import { BasePage } from '../BasePage';
 
 /** /{owner}/{repo}/issues/new */
 export class NewIssuePage extends BasePage {
-  public readonly titleInput: Locator = this.page.getByRole("textbox", { name: "Title" });
-  private readonly bodyInput: Locator = this.page.getByRole("textbox", { name: "Leave a comment" });
-  private readonly createButton: Locator = this.page.getByRole("button", { name: "Create Issue" });
+  public readonly titleInput: Locator = this.page.getByRole('textbox', { name: 'Title' });
+  private readonly bodyInput: Locator = this.page.getByRole('textbox', { name: 'Leave a comment' });
+  private readonly createButton: Locator = this.page.getByRole('button', { name: 'Create Issue' });
   /** Error toast, e.g. "Title cannot be empty." (text is prefixed by a repeat counter — use toContainText). */
-  public readonly errorToast: Locator = this.page.locator(".toast-body");
+  public readonly errorToast: Locator = this.page.locator('.toast-body');
 
   async open(owner: string, repo: string) {
     await this.page.goto(`/${owner}/${repo}/issues/new`);

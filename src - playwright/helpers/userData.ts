@@ -1,5 +1,5 @@
-import { APIResponse, expect } from "@playwright/test";
-import { Api } from "../api/Api";
+import { APIResponse, expect } from '@playwright/test';
+import { Api } from '../api/Api';
 
 type Named = { name: string; owner?: { login: string } };
 
@@ -8,7 +8,7 @@ async function readAll<T>(getPage: (page: number) => Promise<APIResponse>): Prom
   const items: T[] = [];
   for (let page = 1; ; page++) {
     const response = await getPage(page);
-    await expect(response, "list request").toBeOK();
+    await expect(response, 'list request').toBeOK();
     const batch: T[] = await response.json();
     items.push(...batch);
     if (batch.length === 0) return items;

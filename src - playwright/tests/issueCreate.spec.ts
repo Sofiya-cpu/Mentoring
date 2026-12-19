@@ -1,12 +1,12 @@
-import { test, expect } from "../fixtures/fixtures";
-import { issueEvents, issueMessages } from "../constants/messages";
-import { issueBoldText, issueData } from "../helpers/testData";
-import { user1StatePath } from "../data/userState";
+import { test, expect } from '../fixtures/fixtures';
+import { issueEvents, issueMessages } from '../constants/messages';
+import { issueBoldText, issueData } from '../helpers/testData';
+import { user1StatePath } from '../data/userState';
 
 test.use({ storageState: user1StatePath });
 
-test.describe("Create issue", () => {
-  test("P - owner creates issue with title and markdown description", { tag: ["@ISS-02", "@ISS-06"] }, async ({ app, repo }) => {
+test.describe('Create issue', () => {
+  test('P - owner creates issue with title and markdown description', { tag: ['@ISS-02', '@ISS-06'] }, async ({ app, repo }) => {
     const { title, body } = issueData();
 
     await app.newIssuePage.open(repo.owner, repo.name);
@@ -19,10 +19,10 @@ test.describe("Create issue", () => {
 
     await app.issuesListPage.open(repo.owner, repo.name);
     await expect(app.issuesListPage.issueLink(title)).toBeVisible();
-    await expect(app.issuesListPage.openTab).toHaveAccessibleName("1 Open");
+    await expect(app.issuesListPage.openTab).toHaveAccessibleName('1 Open');
   });
 
-  test("P - owner creates issue with label, milestone and assignee", { tag: "@ISS-03" }, async ({ app, repo, label, milestone }) => {
+  test('P - owner creates issue with label, milestone and assignee', { tag: '@ISS-03' }, async ({ app, repo, label, milestone }) => {
     const { title } = issueData();
 
     await app.newIssuePage.open(repo.owner, repo.name);
@@ -41,7 +41,7 @@ test.describe("Create issue", () => {
     await expect(app.issuePage.timelineEvent(issueEvents.selfAssigned)).toBeVisible();
   });
 
-  test("N - issue with empty title is not submitted", { tag: "@ISS-04" }, async ({ app, api, repo }) => {
+  test('N - issue with empty title is not submitted', { tag: '@ISS-04' }, async ({ app, api, repo }) => {
     await app.newIssuePage.open(repo.owner, repo.name);
     await app.newIssuePage.clickCreate();
 
@@ -52,9 +52,9 @@ test.describe("Create issue", () => {
     expect(await issues.json()).toHaveLength(0);
   });
 
-  test("N - issue with whitespace-only title is rejected", { tag: "@ISS-05" }, async ({ app, api, repo }) => {
+  test('N - issue with whitespace-only title is rejected', { tag: '@ISS-05' }, async ({ app, api, repo }) => {
     await app.newIssuePage.open(repo.owner, repo.name);
-    await app.newIssuePage.createIssue("   ");
+    await app.newIssuePage.createIssue('   ');
 
     await expect(app.newIssuePage.errorToast).toContainText(issueMessages.emptyTitle);
     await expect(app.page).toHaveURL(new RegExp(`/${repo.fullName}/issues/new$`));

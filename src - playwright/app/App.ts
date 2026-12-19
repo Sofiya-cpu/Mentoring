@@ -1,19 +1,18 @@
-import { Page } from "@playwright/test";
-import { ApplicationsSettingsPage } from "../pages/applicationsSettingsPage";
-import { CreateRepositoryPage } from "../pages/createRepositoryPage";
-import { DashboardPage } from "../pages/dashboardPage";
-import { RegistrationPage } from "../pages/registrationPage";
-import { SignInPage } from "../pages/signInPage";
-import { UserRepositoryPage } from "../pages/userRepositoryPage";
-import { ProfileSettingsDropdown } from "../modals/profileAndSettingsDropdown";
-import { RepositoryPage } from "../pages/repositoryPage";
-import { IssuesListPage } from "../pages/issuesListPage";
-import { NewIssuePage } from "../pages/newIssuePage";
-import { IssuePage } from "../pages/issuePage";
-import { NotFoundPage } from "../pages/notFoundPage";
-import { IssueSidebar } from "../modals/issueSidebar";
+import { Page } from '@playwright/test';
+import { ApplicationsSettingsPage } from '../pages/applicationsSettingsPage';
+import { CreateRepositoryPage } from '../pages/createRepositoryPage';
+import { DashboardPage } from '../pages/dashboardPage';
+import { RegistrationPage } from '../pages/registrationPage';
+import { SignInPage } from '../pages/signInPage';
+import { UserRepositoryPage } from '../pages/userRepositoryPage';
+import { ProfileSettingsDropdown } from '../modals/profileAndSettingsDropdown';
+import { RepositoryPage } from '../pages/repositoryPage';
+import { IssuesListPage } from '../pages/issuesListPage';
+import { NewIssuePage } from '../pages/newIssuePage';
+import { IssuePage } from '../pages/issuePage';
+import { NotFoundPage } from '../pages/notFoundPage';
+import { IssueSidebar } from '../modals/issueSidebar';
 
-/** Single entry point to all page objects: app.signInPage.signIn(...) */
 export class App {
   public readonly page: Page;
 

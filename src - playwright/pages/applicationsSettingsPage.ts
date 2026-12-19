@@ -1,29 +1,29 @@
-import { expect, Locator } from "@playwright/test";
-import { BasePage } from "../BasePage";
+import { expect, Locator } from '@playwright/test';
+import { BasePage } from '../BasePage';
 
 export type TokenScope =
-  | "activitypub"
-  | "issue"
-  | "misc"
-  | "notification"
-  | "organization"
-  | "package"
-  | "repository"
-  | "user";
+  | 'activitypub'
+  | 'issue'
+  | 'misc'
+  | 'notification'
+  | 'organization'
+  | 'package'
+  | 'repository'
+  | 'user';
 
-export type TokenAccess = "read" | "write";
+export type TokenAccess = 'read' | 'write';
 
 export class ApplicationsSettingsPage extends BasePage {
-  private readonly tokenNameInput: Locator = this.page.getByLabel("Token Name");
-  private readonly generateTokenBtn: Locator = this.page.getByRole("button", {
-    name: "Generate Token",
+  private readonly tokenNameInput: Locator = this.page.getByLabel('Token Name');
+  private readonly generateTokenBtn: Locator = this.page.getByRole('button', {
+    name: 'Generate Token',
   });
   public readonly newTokenValue: Locator = this.page.locator(
-    "#new-access-token-value",
+    '#new-access-token-value',
   );
 
   async visit() {
-    await this.page.goto("/user/settings/applications");
+    await this.page.goto('/user/settings/applications');
     await expect(this.tokenNameInput).toBeVisible();
   }
 

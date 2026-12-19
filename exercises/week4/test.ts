@@ -1,5 +1,5 @@
 // Task 1
-type TestStatus = "passed" | "failed" | "skipped";
+type TestStatus = 'passed' | 'failed' | 'skipped';
 
 interface TestResult {
   name: string;
@@ -23,7 +23,7 @@ class TestRun {
 
   getFailed(): string[] {
     return this.results
-      .filter((each) => each.status === "failed") // тут each параметр для перебору
+      .filter((each) => each.status === 'failed') // тут each параметр для перебору
       .map((each) => each.name);
   }
 
@@ -43,22 +43,22 @@ class TestRun {
   }
 }
 
-const testRun = new TestRun("smoke");
-testRun.addResult({ name: "first test", status: "passed", durationMs: 120 });
+const testRun = new TestRun('smoke');
+testRun.addResult({ name: 'first test', status: 'passed', durationMs: 120 });
 testRun.addResult({
-  name: "second test",
-  status: "failed",
-  error: "element not found",
+  name: 'second test',
+  status: 'failed',
+  error: 'element not found',
   durationMs: 120,
 });
 testRun.addResult({
-  name: "third test",
-  status: "skipped",
-  error: "not implemented",
+  name: 'third test',
+  status: 'skipped',
+  error: 'not implemented',
   durationMs: 120,
 });
 
-testRun.addResult({ name: "fourth test", status: "passed", durationMs: 120 });
+testRun.addResult({ name: 'fourth test', status: 'passed', durationMs: 120 });
 console.log(testRun.getFailed());
 console.log(testRun.getSummary());
 console.log(testRun.getTotalDuration());
@@ -72,14 +72,14 @@ npx tsx week4/test.ts
 
 // Task 2
 function returnHighAndLow(numbers: string): string {
-  const getArray = numbers.split(" ").map((each) => Number(each));
+  const getArray = numbers.split(' ').map((each) => Number(each));
   const minNumber = Math.min(...getArray);
   const maxNumber = Math.max(...getArray);
 
-  return [maxNumber, minNumber].join(" ");
+  return [maxNumber, minNumber].join(' ');
 }
 
-console.log(returnHighAndLow("1 2 3 4 5"));
-console.log(returnHighAndLow("1 2 -3 4 5"));
-console.log(returnHighAndLow("1 9 3 4 -5"));
-console.log(returnHighAndLow("7"));
+console.log(returnHighAndLow('1 2 3 4 5'));
+console.log(returnHighAndLow('1 2 -3 4 5'));
+console.log(returnHighAndLow('1 9 3 4 -5'));
+console.log(returnHighAndLow('7'));

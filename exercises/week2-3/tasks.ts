@@ -27,7 +27,7 @@ console.log(fairAverage([3, 8])); // 0
 // Keys are lowercase letters, words inside each group are sorted alphabetically, ignoring case.
 // Skip empty strings.
 
-const arrayOfWords = ["Apple", "avocado", "Banana", "", "blueberry", "cherry"];
+const arrayOfWords = ['Apple', 'avocado', 'Banana', '', 'blueberry', 'cherry'];
 
 function sortByFirstLetter(words: string[]) {
   const groups: { [letter: string]: string[] } = {};

@@ -11,7 +11,7 @@ export type CreateIssueOptions = {
 export type EditIssueOptions = {
   title?: string;
   body?: string;
-  state?: "open" | "closed";
+  state?: 'open' | 'closed';
   /** 0 removes the milestone. */
   milestone?: number;
   assignees?: string[];
@@ -39,7 +39,7 @@ export type Issue = {
   number: number;
   title: string;
   body: string;
-  state: "open" | "closed";
+  state: 'open' | 'closed';
   labels: Label[];
   milestone: Milestone | null;
   assignees: { login: string }[] | null;
