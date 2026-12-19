@@ -6,13 +6,14 @@ test.describe("Storage States", () => {
   test("Register user1 and save storage state", async ({ app, page }) => {
     const id = Date.now();
     const username = `user${id}`;
+    const password = "12345678";
 
     await app.registrationPage.visit();
     await app.registrationPage.register(
       username,
       `hrytsyna.sph+${id}@gmail.com`,
-      "12345678",
-      "12345678",
+      password,
+      password,
     );
 
     await expect(
@@ -35,6 +36,6 @@ test.describe("Storage States", () => {
       },
     );
 
-    saveUserToken({ username, token });
+    saveUserToken({ username, password, token });
   });
 });

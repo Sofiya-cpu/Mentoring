@@ -7,6 +7,11 @@ import { SignInPage } from "../pages/signInPage";
 import { UserRepositoryPage } from "../pages/userRepositoryPage";
 import { ProfileSettingsDropdown } from "../modals/profileAndSettingsDropdown";
 import { RepositoryPage } from "../pages/repositoryPage";
+import { IssuesListPage } from "../pages/issuesListPage";
+import { NewIssuePage } from "../pages/newIssuePage";
+import { IssuePage } from "../pages/issuePage";
+import { NotFoundPage } from "../pages/notFoundPage";
+import { IssueSidebar } from "../modals/issueSidebar";
 
 /** Single entry point to all page objects: app.signInPage.signIn(...) */
 export class App {
@@ -19,7 +24,12 @@ export class App {
   public readonly signInPage: SignInPage;
   public readonly userRepositoryPage: UserRepositoryPage;
   public readonly profileSettingsDropdown: ProfileSettingsDropdown;
-  public readonly repositoryPage: RepositoryPage
+  public readonly repositoryPage: RepositoryPage;
+  public readonly issuesListPage: IssuesListPage;
+  public readonly newIssuePage: NewIssuePage;
+  public readonly issuePage: IssuePage;
+  public readonly notFoundPage: NotFoundPage;
+  public readonly issueSidebar: IssueSidebar;
 
   constructor(page: Page) {
     this.page = page;
@@ -31,5 +41,10 @@ export class App {
     this.userRepositoryPage = new UserRepositoryPage(page);
     this.profileSettingsDropdown = new ProfileSettingsDropdown(page);
     this.repositoryPage = new RepositoryPage(page);
+    this.issuesListPage = new IssuesListPage(page);
+    this.newIssuePage = new NewIssuePage(page);
+    this.issuePage = new IssuePage(page);
+    this.notFoundPage = new NotFoundPage(page);
+    this.issueSidebar = new IssueSidebar(page);
   }
 }
