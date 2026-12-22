@@ -27,16 +27,21 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('')`. */
     baseURL: 'http://localhost:3000',
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: 'on',
-    video: 'on',
-    screenshot: 'on',
-    headless: false,
+    trace: "on",
+    video: "on",
+    screenshot: "on",
   },
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'setup',
-      testMatch: '**/*.setup.ts',
+      // First-run configuration of a fresh Gitea (CI container); skipped if already installed
+      name: "install",
+      testMatch: "**/*.install.ts",
+    },
+    {
+      name: "setup",
+      testMatch: "**/*.setup.ts",
+      dependencies: ["install"],
     },
 
     {

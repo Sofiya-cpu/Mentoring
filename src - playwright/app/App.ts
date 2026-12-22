@@ -12,6 +12,7 @@ import { NewIssuePage } from '../pages/newIssuePage';
 import { IssuePage } from '../pages/issuePage';
 import { NotFoundPage } from '../pages/notFoundPage';
 import { IssueSidebar } from '../modals/issueSidebar';
+import { InstallPage } from '../pages/installPage';
 
 export class App {
   public readonly page: Page;
@@ -29,6 +30,7 @@ export class App {
   public readonly issuePage: IssuePage;
   public readonly notFoundPage: NotFoundPage;
   public readonly issueSidebar: IssueSidebar;
+  public readonly installPage: InstallPage;
 
   constructor(page: Page) {
     this.page = page;
@@ -45,5 +47,6 @@ export class App {
     this.issuePage = new IssuePage(page);
     this.notFoundPage = new NotFoundPage(page);
     this.issueSidebar = new IssueSidebar(page);
+    this.installPage = new InstallPage(page);
   }
 }
