@@ -7,17 +7,44 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      GITEA_IMAGE: gitea/gitea:28.3.0
+      HOME_PAGE_URL: ${{ secrets.HOME_PAGE_URL }}
+      REGISTRATION_PAGE_URL: ${{ secrets.REGISTRATION_PAGE_URL }}
     steps:
     - uses: actions/checkout@v6
+
+    - name: Start Gitea
+      run: docker run -d --name gitea -p 3000:3000 "$GITEA_IMAGE"
+
     - uses: actions/setup-node@v6
       with:
         node-version: lts/*
     - name: Install dependencies
       run: npm ci
     - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
+      run: npx playwright install --with-deps chromium
+
+    - name: Wait for Gitea
+      run: |
+        for i in $(seq 1 60); do
+          if curl -sf -o /dev/null http://localhost:3000/; then
+            echo "Gitea is up"
+            exit 0
+          fi
+          sleep 2
+        done
+        echo "Gitea did not start in 120s"
+        docker logs gitea
+        exit 1
+
     - name: Run Playwright tests
       run: npx playwright test
+
+    - name: Gitea logs
+      if: ${{ failure() }}
+      run: docker logs gitea
+
     - uses: actions/upload-artifact@v5
       if: ${{ !cancelled() }}
       with:

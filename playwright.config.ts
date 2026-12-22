@@ -34,8 +34,14 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      // First-run configuration of a fresh Gitea (CI container); skipped if already installed
+      name: "install",
+      testMatch: "**/*.install.ts",
+    },
+    {
       name: "setup",
       testMatch: "**/*.setup.ts",
+      dependencies: ["install"],
     },
 
     {

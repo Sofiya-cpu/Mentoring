@@ -51,6 +51,10 @@ npm run lint
 
 ## Setup
 
+- Проєкт `install` (`tests/setup/gitea.install.ts`, POM `InstallPage`) — від нього залежить `setup`.
+  Проклацує першу конфігурацію свіжої Gitea (дефолти + admin з `ADMIN_USERNAME`/`ADMIN_PASSWORD`/`ADMIN_EMAIL`).
+  Якщо Gitea вже встановлена (локально) — скіпається. У CI Gitea піднімається контейнером `gitea/gitea:28.3.0`,
+  змінні беруться з GitHub Secrets (`.github/workflows/playwright.yml`).
 - `01-clear.setup.ts` видаляє user1 попереднього прогону **від імені самого user1** (без admin):
   `api.userController.deleteOwnAccount(username, password)` — логін формою + «Delete Your Account».
   Скіпається, якщо `user1-token.json` ще немає або user1 вже видалено.
