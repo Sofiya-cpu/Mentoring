@@ -1,5 +1,5 @@
-import { expect, Locator } from "@playwright/test";
-import { BasePage } from "../BasePage";
+import { expect, Locator } from '@playwright/test';
+import { BasePage } from '../BasePage';
 
 export type AdminAccount = {
   username: string;
@@ -9,32 +9,32 @@ export type AdminAccount = {
 
 /** Gitea first-run "Initial Configuration" page, shown at `/` until Gitea is installed. */
 export class InstallPage extends BasePage {
-  public readonly pageHeader: Locator = this.page.getByRole("heading", {
-    name: "Initial Configuration",
+  public readonly pageHeader: Locator = this.page.getByRole('heading', {
+    name: 'Initial Configuration',
   });
   private readonly adminAccountSettings: Locator = this.page.getByText(
-    "Administrator Account Settings",
+    'Administrator Account Settings',
   );
-  private readonly adminUsername: Locator = this.page.getByRole("textbox", {
-    name: "Administrator Username",
+  private readonly adminUsername: Locator = this.page.getByRole('textbox', {
+    name: 'Administrator Username',
   });
-  private readonly adminEmail: Locator = this.page.getByRole("textbox", {
-    name: "Email Address",
+  private readonly adminEmail: Locator = this.page.getByRole('textbox', {
+    name: 'Email Address',
   });
-  private readonly adminPassword: Locator = this.page.getByRole("textbox", {
-    name: "Password",
+  private readonly adminPassword: Locator = this.page.getByRole('textbox', {
+    name: 'Password',
     exact: true,
   });
   private readonly adminConfirmPassword: Locator = this.page.getByRole(
-    "textbox",
-    { name: "Confirm Password" },
+    'textbox',
+    { name: 'Confirm Password' },
   );
-  private readonly installButton: Locator = this.page.getByRole("button", {
-    name: "Install Gitea",
+  private readonly installButton: Locator = this.page.getByRole('button', {
+    name: 'Install Gitea',
   });
 
   async visit() {
-    await this.page.goto("/");
+    await this.page.goto('/');
   }
 
   /** True when Gitea is not installed yet and shows the install form. */
@@ -51,12 +51,15 @@ export class InstallPage extends BasePage {
   }
 
   /**
-   * Keeps the defaults (SQLite3, self-registration on), creates the admin and installs.
-   * Gitea needs ~10s to install, then signs the admin in and opens the dashboard.
+   * Keeps the defaults (SQLite3, self-registration on) and installs; creates the admin if given.
+   * Without an admin the first registered user becomes the site admin.
+   * Gitea needs ~10s to install, then opens the dashboard (with admin) or the registration page.
    */
-  async install(admin: AdminAccount) {
-    await this.fillAdminAccount(admin);
+  async install(admin?: AdminAccount) {
+    if (admin) {
+      await this.fillAdminAccount(admin);
+    }
     await this.installButton.click();
-    await expect(this.page).toHaveTitle(/Dashboard/, { timeout: 90_000 });
+    await expect(this.page).toHaveTitle(admin ? /Dashboard/ : /Register/, { timeout: 90_000 });
   }
 }
