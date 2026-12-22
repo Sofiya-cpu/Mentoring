@@ -69,3 +69,6 @@ node_modules
 states
 # playwright-cli exploration artifacts
 .playwright-cli/
+
+# Jenkins npm cache
+.npm/
