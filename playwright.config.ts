@@ -30,7 +30,6 @@ export default defineConfig({
     trace: "on",
     video: "on",
     screenshot: "on",
-    headless: false,
   },
   /* Configure projects for major browsers */
   projects: [
