@@ -1,30 +1,30 @@
-import { Locator } from "@playwright/test";
-import { BasePage } from "../BasePage";
+import { Locator } from '@playwright/test';
+import { BasePage } from '../BasePage';
 
-type ComboName = "Labels" | "Milestone" | "Assignees";
+type ComboName = 'Labels' | 'Milestone' | 'Assignees';
 
 /**
  * Labels / Milestone / Assignees sidebar, the same on /issues/new and on the issue page.
  * On the issue page a change is saved when the dropdown closes (click outside), then Gitea swaps the sidebar DOM in place.
  */
 export class IssueSidebar extends BasePage {
-  private readonly dropdownMenu: Locator = this.page.getByRole("listbox");
+  private readonly dropdownMenu: Locator = this.page.getByRole('listbox');
   /** Neutral place to click to close a multi-select dropdown (Escape does not close it): issue title on the issue page, Title field on /issues/new. */
   private readonly outsideArea: Locator = this.page
-    .getByRole("heading", { level: 1 })
-    .or(this.page.getByRole("textbox", { name: "Title" }));
+    .getByRole('heading', { level: 1 })
+    .or(this.page.getByRole('textbox', { name: 'Title' }));
 
   private combo(name: ComboName) {
-    return this.page.locator(".issue-sidebar-combo").filter({ hasText: name });
+    return this.page.locator('.issue-sidebar-combo').filter({ hasText: name });
   }
 
   /** Selected values under the combo (not the dropdown items). */
   private selectedValues(name: ComboName) {
-    return this.combo(name).locator(".ui.list");
+    return this.combo(name).locator('.ui.list');
   }
 
   private async openCombo(name: ComboName) {
-    await this.combo(name).getByRole("combobox").click();
+    await this.combo(name).getByRole('combobox').click();
   }
 
   /**
@@ -47,32 +47,32 @@ export class IssueSidebar extends BasePage {
 
   /** `saves` — true on an existing issue (change is posted to the server immediately). */
   async selectLabel(name: string, saves = false) {
-    await this.openCombo("Labels");
-    await this.dropdownMenu.getByRole("link", { name }).click();
-    await this.closeDropdown("Labels", () => this.outsideArea.click(), "labels", saves);
+    await this.openCombo('Labels');
+    await this.dropdownMenu.getByRole('link', { name }).click();
+    await this.closeDropdown('Labels', () => this.outsideArea.click(), 'labels', saves);
   }
 
   /** Single-select: the dropdown closes itself after the click. */
   async selectMilestone(title: string, saves = false) {
-    await this.openCombo("Milestone");
-    await this.closeDropdown("Milestone", () => this.dropdownMenu.getByRole("link", { name: title }).click(), "milestone", saves);
+    await this.openCombo('Milestone');
+    await this.closeDropdown('Milestone', () => this.dropdownMenu.getByRole('link', { name: title }).click(), 'milestone', saves);
   }
 
   async selectAssignee(username: string, saves = false) {
-    await this.openCombo("Assignees");
-    await this.dropdownMenu.getByRole("link", { name: `${username} ${username}` }).click();
-    await this.closeDropdown("Assignees", () => this.outsideArea.click(), "assignee", saves);
+    await this.openCombo('Assignees');
+    await this.dropdownMenu.getByRole('link', { name: `${username} ${username}` }).click();
+    await this.closeDropdown('Assignees', () => this.outsideArea.click(), 'assignee', saves);
   }
 
   selectedLabel(name: string) {
-    return this.selectedValues("Labels").getByRole("link", { name, exact: true });
+    return this.selectedValues('Labels').getByRole('link', { name, exact: true });
   }
 
   selectedMilestone(title: string) {
-    return this.selectedValues("Milestone").getByRole("link", { name: title });
+    return this.selectedValues('Milestone').getByRole('link', { name: title });
   }
 
   selectedAssignee(username: string) {
-    return this.selectedValues("Assignees").getByRole("link", { name: username });
+    return this.selectedValues('Assignees').getByRole('link', { name: username });
   }
 }

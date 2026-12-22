@@ -1,5 +1,5 @@
-import { BaseController } from "./BaseController";
-import { CreateIssueOptions, EditIssueOptions } from "../types/issue";
+import { BaseController } from './BaseController';
+import { CreateIssueOptions, EditIssueOptions } from '../types/issue';
 
 /** Issues, their comments and labels: /api/v1/repos/{owner}/{repo}/issues/... */
 export class IssueController extends BaseController {
@@ -22,9 +22,9 @@ export class IssueController extends BaseController {
   }
 
   /** Issues only (no pull requests), `state`: open | closed | all. */
-  async listIssues(owner: string, repo: string, state: "open" | "closed" | "all" = "all", token?: string) {
+  async listIssues(owner: string, repo: string, state: 'open' | 'closed' | 'all' = 'all', token?: string) {
     return await this.request.get(this.issuesUrl(owner, repo), {
-      params: { state, type: "issues" },
+      params: { state, type: 'issues' },
       headers: this.authHeaders(token),
     });
   }

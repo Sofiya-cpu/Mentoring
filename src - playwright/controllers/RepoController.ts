@@ -1,9 +1,12 @@
-import { BaseController } from "./BaseController";
+import { BaseController } from './BaseController';
 
 export class RepoController extends BaseController {
-  async createRepo(name: string) {
-    return await this.request.post("/api/v1/user/repos", {
-      data: { name },
+  async createRepo(
+    name: string,
+    fields: { private?: boolean; description?: string } = {},
+  ) {
+    return await this.request.post('/api/v1/user/repos', {
+      data: { name, ...fields },
       headers: this.authHeaders(),
     });
   }
@@ -16,7 +19,7 @@ export class RepoController extends BaseController {
 
   /** Repos the token owner has access to (own, collaborations, orgs), one page. */
   async getMyRepos(page = 1, limit = 50) {
-    return await this.request.get("/api/v1/user/repos", {
+    return await this.request.get('/api/v1/user/repos', {
       params: { page, limit },
       headers: this.authHeaders(),
     });

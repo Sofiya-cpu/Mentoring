@@ -1,14 +1,14 @@
-import { Locator } from "@playwright/test";
-import { BasePage } from "../BasePage";
+import { Locator } from '@playwright/test';
+import { BasePage } from '../BasePage';
 
 export class CreateRepositoryPage extends BasePage {
   private readonly repositoryNameField: Locator =
-    this.page.getByLabel("Repository Name");
-  private isPrivateCheckbox: Locator = this.page.getByRole("checkbox", {
-    name: "Make repository private",
+    this.page.getByLabel('Repository Name');
+  private isPrivateCheckbox: Locator = this.page.getByRole('checkbox', {
+    name: 'Make repository private',
   });
-  private readonly createBtn: Locator = this.page.getByRole("button", {
-    name: "Create Repository",
+  private readonly createBtn: Locator = this.page.getByRole('button', {
+    name: 'Create Repository',
   });
 
   async fillRepoName(repoName: string) {
@@ -23,7 +23,7 @@ export class CreateRepositoryPage extends BasePage {
   async repoNameChangedWithDashes(repoName: string): Promise<boolean> {
     return (
       (await this.repositoryNameField.inputValue()) ===
-      repoName.replace(/\s+/g, "-")
+      repoName.replace(/\s+/g, '-')
     );
   }
 

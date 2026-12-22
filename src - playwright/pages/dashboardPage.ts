@@ -1,10 +1,10 @@
-import { Locator } from "@playwright/test";
-import { BasePage } from "../BasePage";
-import { urls } from "../data/urls";
+import { Locator } from '@playwright/test';
+import { BasePage } from '../BasePage';
+import { urls } from '../data/urls';
 
 export class DashboardPage extends BasePage {
-  private readonly createRepoBtn: Locator = this.page.getByRole("link", {
-    name: "New Repository",
+  private readonly createRepoBtn: Locator = this.page.getByRole('link', {
+    name: 'New Repository',
   });
 
   async visit() {

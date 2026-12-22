@@ -1,10 +1,10 @@
-import { test as base, expect } from "@playwright/test";
-import { App } from "../app/App";
-import { Api } from "../api/Api";
-import { RegistrationPage } from "../pages/registrationPage";
-import { issueData, uniqueName } from "../helpers/testData";
-import { createIssue } from "../helpers/issuePreconditions";
-import { IssueComment, IssueInfo, Label, Milestone, RepoInfo } from "../types/issue";
+import { test as base, expect } from '@playwright/test';
+import { App } from '../app/App';
+import { Api } from '../api/Api';
+import { RegistrationPage } from '../pages/registrationPage';
+import { issueData, uniqueName } from '../helpers/testData';
+import { createIssue } from '../helpers/issuePreconditions';
+import { IssueComment, IssueInfo, Label, Milestone, RepoInfo } from '../types/issue';
 
 type MyFixtures = {
   app: App;
@@ -44,7 +44,7 @@ export const test = base.extend<MyFixtures>({
   },
 
   repo: async ({ api }, use) => {
-    const name = uniqueName("repo");
+    const name = uniqueName('repo');
     const response = await api.repoController.createRepo(name);
     await expect(response, `precondition: create repo ${name}`).toBeOK();
     const repo = await response.json();
@@ -57,43 +57,43 @@ export const test = base.extend<MyFixtures>({
 
   repoWithIssuesDisabled: async ({ api, repo }, use) => {
     const response = await api.issueController.setIssuesEnabled(repo.owner, repo.name, false);
-    await expect(response, "precondition: disable issues").toBeOK();
+    await expect(response, 'precondition: disable issues').toBeOK();
     await use(repo);
   },
 
   issue: async ({ api, repo }, use) => {
-    await use(await createIssue(api, repo, issueData("issue")));
+    await use(await createIssue(api, repo, issueData('issue')));
   },
 
   anotherIssue: async ({ api, repo }, use) => {
-    await use(await createIssue(api, repo, issueData("other")));
+    await use(await createIssue(api, repo, issueData('other')));
   },
 
   closedIssue: async ({ api, repo }, use) => {
-    const issue = await createIssue(api, repo, issueData("closed"));
-    const response = await api.issueController.editIssue(repo.owner, repo.name, issue.index, { state: "closed" });
-    await expect(response, "precondition: close issue").toBeOK();
+    const issue = await createIssue(api, repo, issueData('closed'));
+    const response = await api.issueController.editIssue(repo.owner, repo.name, issue.index, { state: 'closed' });
+    await expect(response, 'precondition: close issue').toBeOK();
     await use(issue);
   },
 
   labeledIssue: async ({ api, repo, label }, use) => {
-    await use(await createIssue(api, repo, { ...issueData("labeled"), labels: [label.id] }));
+    await use(await createIssue(api, repo, { ...issueData('labeled'), labels: [label.id] }));
   },
 
   label: async ({ api, repo }, use) => {
     const response = await api.labelController.createLabel(repo.owner, repo.name, {
-      name: uniqueName("label"),
-      color: "#e11d21",
+      name: uniqueName('label'),
+      color: '#e11d21',
     });
-    await expect(response, "precondition: create label").toBeOK();
+    await expect(response, 'precondition: create label').toBeOK();
     await use(await response.json());
   },
 
   milestone: async ({ api, repo }, use) => {
     const response = await api.milestoneController.createMilestone(repo.owner, repo.name, {
-      title: uniqueName("milestone"),
+      title: uniqueName('milestone'),
     });
-    await expect(response, "precondition: create milestone").toBeOK();
+    await expect(response, 'precondition: create milestone').toBeOK();
     await use(await response.json());
   },
 
@@ -102,10 +102,10 @@ export const test = base.extend<MyFixtures>({
       issue.owner,
       issue.repo,
       issue.index,
-      `Comment ${uniqueName("text")}`,
+      `Comment ${uniqueName('text')}`,
     );
-    await expect(response, "precondition: create comment").toBeOK();
+    await expect(response, 'precondition: create comment').toBeOK();
     await use(await response.json());
   },
 });
-export { expect } from "@playwright/test";
+export { expect } from '@playwright/test';
