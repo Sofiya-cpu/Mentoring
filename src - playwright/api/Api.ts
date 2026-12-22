@@ -1,12 +1,11 @@
-import { APIRequestContext } from "@playwright/test";
-import { RepoController } from "../controllers/RepoController";
-import { OrgController } from "../controllers/OrgController";
-import { UserController } from "../controllers/UserController";
-import { IssueController } from "../controllers/IssueController";
-import { LabelController } from "../controllers/LabelController";
-import { MilestoneController } from "../controllers/MilestoneController";
+import { APIRequestContext } from '@playwright/test';
+import { RepoController } from '../controllers/RepoController';
+import { OrgController } from '../controllers/OrgController';
+import { UserController } from '../controllers/UserController';
+import { IssueController } from '../controllers/IssueController';
+import { LabelController } from '../controllers/LabelController';
+import { MilestoneController } from '../controllers/MilestoneController';
 
-/** Single entry point to all API controllers: api.repoController.createRepo(...) */
 export class Api {
   public readonly repoController: RepoController;
   public readonly orgController: OrgController;

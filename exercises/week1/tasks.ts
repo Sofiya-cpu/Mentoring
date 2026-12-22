@@ -13,10 +13,10 @@ function positiveNumSum(numArray: number[]) {
 console.log(positiveNumSum(numArray));
 
 // Task 2
-const words = ["world", "word"];
+const words = ['world', 'word'];
 
 function reverseString(word: string) {
-  let reversedWord = "";
+  let reversedWord = '';
   for (const letter of word) {
     reversedWord = letter + reversedWord;
   }

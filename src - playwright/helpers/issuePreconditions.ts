@@ -1,6 +1,6 @@
-import { expect } from "@playwright/test";
-import { Api } from "../api/Api";
-import { CreateIssueOptions, Issue, IssueInfo, RepoInfo } from "../types/issue";
+import { expect } from '@playwright/test';
+import { Api } from '../api/Api';
+import { CreateIssueOptions, Issue, IssueInfo, RepoInfo } from '../types/issue';
 
 /** Precondition: creates an issue through API and checks the status. */
 export async function createIssue(api: Api, repo: RepoInfo, data: CreateIssueOptions): Promise<IssueInfo> {

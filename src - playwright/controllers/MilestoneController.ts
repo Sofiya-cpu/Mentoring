@@ -1,5 +1,5 @@
-import { BaseController } from "./BaseController";
-import { CreateMilestoneOptions } from "../types/issue";
+import { BaseController } from './BaseController';
+import { CreateMilestoneOptions } from '../types/issue';
 
 /** Repository milestones: /api/v1/repos/{owner}/{repo}/milestones (deleted together with the repo). */
 export class MilestoneController extends BaseController {

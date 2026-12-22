@@ -14,7 +14,6 @@ import { NotFoundPage } from "../pages/notFoundPage";
 import { IssueSidebar } from "../modals/issueSidebar";
 import { InstallPage } from "../pages/installPage";
 
-/** Single entry point to all page objects: app.signInPage.signIn(...) */
 export class App {
   public readonly page: Page;
 

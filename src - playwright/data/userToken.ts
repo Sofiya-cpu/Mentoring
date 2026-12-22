@@ -1,6 +1,6 @@
-import fs from "fs";
+import fs from 'fs';
 
-export const user1TokenPath = "src - playwright/data/states/user1-token.json";
+export const user1TokenPath = 'src - playwright/data/states/user1-token.json';
 
 export type UserToken = {
   username: string;
@@ -19,5 +19,5 @@ export function hasUserToken(path = user1TokenPath): boolean {
 
 /** Reads the token saved by the "Register user1 and save storage state" setup test. */
 export function getUserToken(path = user1TokenPath): UserToken {
-  return JSON.parse(fs.readFileSync(path, "utf-8"));
+  return JSON.parse(fs.readFileSync(path, 'utf-8'));
 }

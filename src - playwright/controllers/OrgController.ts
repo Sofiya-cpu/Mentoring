@@ -1,16 +1,19 @@
-import { BaseController } from "./BaseController";
+import { BaseController } from './BaseController';
 
 export class OrgController extends BaseController {
-  async createOrg(username: string) {
-    return await this.request.post("/api/v1/orgs", {
-      data: { username },
+  async createOrg(
+    username: string,
+    fields: { email?: string | number; website?: string; visibility?: string } = {},
+  ) {
+    return await this.request.post('/api/v1/orgs', {
+      data: { username, ...fields },
       headers: this.authHeaders(),
     });
   }
 
   /** Organizations the token owner is a member of, one page. */
   async getMyOrgs(page = 1, limit = 50) {
-    return await this.request.get("/api/v1/user/orgs", {
+    return await this.request.get('/api/v1/user/orgs', {
       params: { page, limit },
       headers: this.authHeaders(),
     });

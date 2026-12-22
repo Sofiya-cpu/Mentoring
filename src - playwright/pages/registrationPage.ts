@@ -1,25 +1,25 @@
-import { expect, Locator } from "@playwright/test";
-import { BasePage } from "../BasePage";
-import { urls } from "../data/urls";
+import { expect, Locator } from '@playwright/test';
+import { BasePage } from '../BasePage';
+import { urls } from '../data/urls';
 
 export class RegistrationPage extends BasePage {
-  public readonly pageHeader: Locator = this.page.getByRole("heading", {
-    name: "Register",
+  public readonly pageHeader: Locator = this.page.getByRole('heading', {
+    name: 'Register',
   });
-  private readonly username: Locator = this.page.getByLabel("Username");
-  public readonly emailAddress: Locator = this.page.getByLabel("Email Address");
-  private readonly password: Locator = this.page.getByLabel("Password", {
+  private readonly username: Locator = this.page.getByLabel('Username');
+  public readonly emailAddress: Locator = this.page.getByLabel('Email Address');
+  private readonly password: Locator = this.page.getByLabel('Password', {
     exact: true,
   });
   private readonly passwordConfirm: Locator = this.page.getByLabel(
-    "Confirm Password",
+    'Confirm Password',
     { exact: true },
   );
-  private readonly registerAccountBtn: Locator = this.page.getByRole("button", {
-    name: "Register Account",
+  private readonly registerAccountBtn: Locator = this.page.getByRole('button', {
+    name: 'Register Account',
   });
-  private readonly signInNowBtn: Locator = this.page.getByRole("link", {
-    name: "Sign in now!",
+  private readonly signInNowBtn: Locator = this.page.getByRole('link', {
+    name: 'Sign in now!',
   });
 
   async visit() {

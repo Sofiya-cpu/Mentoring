@@ -1,4 +1,4 @@
-import { BaseController } from "./BaseController";
+import { BaseController } from './BaseController';
 
 export class UserController extends BaseController {
   async deleteUser(userName: string) {
@@ -20,14 +20,14 @@ export class UserController extends BaseController {
    * Gitea refuses while the user still owns repositories or organizations.
    */
   async deleteOwnAccount(userName: string, password: string) {
-    const signIn = await this.request.post("/user/login", {
+    const signIn = await this.request.post('/user/login', {
       form: { user_name: userName, password },
     });
-    if (!signIn.ok() || signIn.url().includes("/user/login")) {
+    if (!signIn.ok() || signIn.url().includes('/user/login')) {
       throw new Error(`Sign in as ${userName} failed: ended on ${signIn.url()}`);
     }
 
-    return await this.request.post("/user/settings/account/delete", {
+    return await this.request.post('/user/settings/account/delete', {
       form: { password },
     });
   }
